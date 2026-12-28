@@ -25,7 +25,7 @@ if command -v horizon-mixins >/dev/null 2>&1; then
   echo "    (If your checkout uses a different flag set, adjust per horizon-mixins --help)"
   echo "    Example:"
   echo "      cd \"$HORIZON_DIR\""
-  echo "      horizon-mixins apply --bundle native-mods/punchymoves/mixins/punchymoves"
+  echo "      horizon-mixins apply --workspace . --mods native-mods/punchymoves/mixins --out target/mixin-stage"
   echo "      cargo check -p horizon-client"
 else
   echo ""

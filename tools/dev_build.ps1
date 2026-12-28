@@ -29,7 +29,7 @@ if (Get-Command horizon-mixins -ErrorAction SilentlyContinue) {
     Write-Host "`n==> horizon-mixins found!" -ForegroundColor Green
     Write-Host "Run these commands next:"
     Write-Host "  cd `"$HorizonDir`""
-    Write-Host "  horizon-mixins apply --bundle native-mods/punchymoves/mixins/punchymoves"
+    Write-Host "  horizon-mixins apply --workspace . --mods native-mods/punchymoves/mixins --out target/mixin-stage"
     Write-Host "  cargo check -p horizon-client"
 } else {
     Write-Host "`n==> horizon-mixins is not on PATH yet." -ForegroundColor Yellow
