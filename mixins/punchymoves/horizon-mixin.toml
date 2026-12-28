@@ -184,3 +184,40 @@ bindings = [
   { name = "draw", ty = "&mut crate::game::native_hooks::BlockEntityDraw", value = "&mut *draw" },
   { name = "drawn", ty = "&mut bool", value = "&mut *drawn" },
 ]
+
+# Live automatic framing hooks (no private Game fields required).
+[[injection]]
+id = "glide"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_entity_toggle_glide"
+helper = "glide.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "name", ty = "&str", value = "name" },
+  { name = "gliding", ty = "bool", value = "gliding" },
+]
+
+[[injection]]
+id = "arm_swing"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_arm_swing"
+helper = "arm_swing.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "name", ty = "&str", value = "name" },
+  { name = "hand", ty = "&str", value = "hand" },
+]
+
+[[injection]]
+id = "map_filled"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_map_filled"
+helper = "map_filled.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "name", ty = "&str", value = "name" },
+  { name = "map_id", ty = "i32", value = "map_id" },
+]
