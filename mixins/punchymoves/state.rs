@@ -1,4 +1,4 @@
-//! Shared runtime state for Punchy! Moves.
+// Shared runtime state for Punchy! Moves.
 
 use std::sync::{Mutex, OnceLock};
 

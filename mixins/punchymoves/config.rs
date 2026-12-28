@@ -1,7 +1,7 @@
-//! Punchy! Moves configuration for Horizon-Android.
-//!
-//! Pure std implementation with zero external crate dependencies so the mixin
-//! compiles cleanly regardless of Horizon's Cargo feature set.
+// Punchy! Moves configuration for Horizon-Android.
+//
+// Pure std implementation with zero external crate dependencies so the mixin
+// compiles cleanly regardless of Horizon's Cargo feature set.
 
 use std::fs;
 use std::path::PathBuf;

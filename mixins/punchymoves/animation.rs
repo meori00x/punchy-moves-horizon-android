@@ -1,8 +1,8 @@
-//! Clean-room animation & emote runtime for Punchy! Moves on Horizon-Android.
-//!
-//! Ships with no bundled copyrighted animations: packs supply JSON manifests
-//! under `assets/<namespace>/punchymoves/animations/`. Built-in procedural
-//! emote slots provide timing & playback state out of the box.
+// Clean-room animation & emote runtime for Punchy! Moves on Horizon-Android.
+//
+// Ships with no bundled copyrighted animations: packs supply JSON manifests
+// under `assets/<namespace>/punchymoves/animations/`. Built-in procedural
+// emote slots provide timing & playback state out of the box.
 
 /// Built-in emote slots that resource packs can override.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

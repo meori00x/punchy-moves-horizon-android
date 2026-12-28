@@ -1,8 +1,8 @@
-//! Lightweight resource-pack animation & face manifest loader (pure `std`).
-//!
-//! Scans `config/punchymoves/animations/` and `resourcepacks/` for JSON
-//! manifests describing custom emotes, idle/action animations, and face layers.
-//! No copyrighted animation data is bundled.
+// Lightweight resource-pack animation & face manifest loader (pure `std`).
+//
+// Scans `config/punchymoves/animations/` and `resourcepacks/` for JSON
+// manifests describing custom emotes, idle/action animations, and face layers.
+// No copyrighted animation data is bundled.
 
 use std::fs;
 use std::path::{Path, PathBuf};

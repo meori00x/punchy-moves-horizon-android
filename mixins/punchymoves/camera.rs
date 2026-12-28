@@ -1,5 +1,5 @@
-//! Camera math for Punchy! Moves: smoothing, shoulder offset, orbit camera,
-//! dynamic framing modes, map overhead view, and spyglass scope cut.
+// Camera math for Punchy! Moves: smoothing, shoulder offset, orbit camera,
+// dynamic framing modes, map overhead view, and spyglass scope cut.
 
 use crate::game::punchymoves_state::{FramingMode, PunchyState};
 
