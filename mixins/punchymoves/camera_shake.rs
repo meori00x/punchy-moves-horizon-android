@@ -1,0 +1,7 @@
+// HEAD hook: Game::native_camera_shake(partial, shake)
+if let Ok(st) = crate::game::punchymoves_state::state().lock() {
+    if st.config.enabled && st.config.shake_damping > 0.0 {
+        let scale = (1.0 - st.config.shake_damping).clamp(0.0, 1.0);
+        shake.intensity *= scale;
+    }
+}

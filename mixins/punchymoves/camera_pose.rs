@@ -1,0 +1,5 @@
+// HEAD hook: Game::native_camera_pose(partial, position, yaw, pitch)
+let _ = (game, partial);
+if let Ok(st) = crate::game::punchymoves_state::state().lock() {
+    crate::game::punchymoves_camera::apply_pose(&st, position, yaw, pitch);
+}

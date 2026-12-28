@@ -1,0 +1,186 @@
+[mod]
+id = "punchymoves"
+version = "1.0.0"
+priority = 200
+
+# No hard commit pin: Horizon-Android's native mod build service sets the commit
+# it builds against. All hooks below target stable native_hooks.rs hook points.
+
+[[module]]
+id = "config"
+file = "crates/horizon-client/src/game.rs"
+name = "punchymoves_config"
+source = "config.rs"
+
+[[module]]
+id = "state"
+file = "crates/horizon-client/src/game.rs"
+name = "punchymoves_state"
+source = "state.rs"
+
+[[module]]
+id = "camera"
+file = "crates/horizon-client/src/game.rs"
+name = "punchymoves_camera"
+source = "camera.rs"
+
+[[module]]
+id = "animation"
+file = "crates/horizon-client/src/game.rs"
+name = "punchymoves_animation"
+source = "animation.rs"
+
+[[module]]
+id = "pack_loader"
+file = "crates/horizon-client/src/game.rs"
+name = "punchymoves_pack_loader"
+source = "pack_loader.rs"
+
+# Per-frame update for smooth camera interpolation, framing, and emote timing.
+[[injection]]
+id = "frame"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_frame"
+helper = "frame.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "elapsed", ty = "std::time::Duration", value = "elapsed" },
+]
+
+# Keybind handling (orbit toggle, shoulder swap, emote cycle, quick reset).
+[[injection]]
+id = "key"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_key"
+helper = "key.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "key", ty = "&str", value = "key" },
+  { name = "pressed", ty = "bool", value = "pressed" },
+]
+
+# Custom third-person camera position, yaw, pitch, orbit, and item framing.
+[[injection]]
+id = "camera_pose"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_camera_pose"
+helper = "camera_pose.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "partial", ty = "f32", value = "partial" },
+  { name = "position", ty = "&mut [f64; 3]", value = "&mut *position" },
+  { name = "yaw", ty = "&mut f32", value = "&mut *yaw" },
+  { name = "pitch", ty = "&mut f32", value = "&mut *pitch" },
+]
+
+# Final scaled third-person camera distance (before visual collision clipping).
+[[injection]]
+id = "camera_distance"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_camera_distance"
+helper = "camera_distance.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "partial", ty = "f32", value = "partial" },
+  { name = "mirrored", ty = "bool", value = "mirrored" },
+  { name = "distance", ty = "&mut f32", value = "&mut *distance" },
+]
+
+# Custom third-person FOV adjustment and spyglass / map transition framing.
+[[injection]]
+id = "compute_fov"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_compute_fov"
+helper = "compute_fov.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "partial", ty = "f32", value = "partial" },
+  { name = "degrees", ty = "&mut f32", value = "&mut *degrees" },
+]
+
+# Smooth camera shake damping when dynamic framing is enabled.
+[[injection]]
+id = "camera_shake"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_camera_shake"
+helper = "camera_shake.rs"
+bindings = [
+  { name = "shake", ty = "&mut crate::game::native_hooks::NativeShake", value = "&mut *shake" },
+]
+
+# Options > Mods entry and in-game settings page.
+[[injection]]
+id = "mods_list"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_mods"
+helper = "mods_list.rs"
+bindings = [
+  { name = "mods", ty = "&mut Vec<crate::game::native_hooks::NativeMod>", value = "&mut *mods" },
+]
+
+[[injection]]
+id = "settings"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings"
+helper = "settings.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "mod_id", ty = "&str", value = "mod_id" },
+  { name = "buttons", ty = "&mut Vec<String>", value = "&mut *buttons" },
+]
+
+[[injection]]
+id = "settings_click"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_click"
+helper = "settings_click.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "mod_id", ty = "&str", value = "mod_id" },
+  { name = "button", ty = "usize", value = "button" },
+]
+
+# Per-tick framing update hook.
+[[injection]]
+id = "tick"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_client_tick_pre"
+helper = "tick.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# Mouse button hook for orbit drag tracking.
+[[injection]]
+id = "mouse"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_mouse_button_post"
+helper = "mouse.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "button", ty = "i32", value = "button" },
+  { name = "pressed", ty = "bool", value = "pressed" },
+  { name = "modifiers", ty = "u32", value = "modifiers" },
+]
+
+# Third-person player render hooks for pack-backed animations.
+[[injection]]
+id = "player_render_listened"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_render_listened"
+helper = "player_render_listened.rs"
+bindings = [
+  { name = "listened", ty = "&mut bool", value = "&mut *listened" },
+]
+
+[[injection]]
+id = "player_submit"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_player_submit"
+helper = "player_submit.rs"
+bindings = [
+  { name = "player", ty = "&crate::game::native_hooks::NativeMobRender<'_>", value = "player" },
+  { name = "who", ty = "&crate::game::native_hooks::NativePlayerRender<'_>", value = "who" },
+  { name = "draw", ty = "&mut crate::game::native_hooks::BlockEntityDraw", value = "&mut *draw" },
+  { name = "drawn", ty = "&mut bool", value = "&mut *drawn" },
+]

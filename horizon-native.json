@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "punchymoves",
+  "name": "Punchy! Moves",
+  "version": "1.0.0",
+  "description": "Clean-room Horizon-Android rewrite of Punchy! Moves: custom third-person camera, orbit mode, dynamic framing, map/spyglass views, and resource-pack-driven animations & emotes.",
+  "game": "26.3",
+  "hooks": 415,
+  "mixins": "0d6b103c70633d8fd9443d8d0acd3aadaacedb06"
+}
